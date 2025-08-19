@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Tetap butuh custom buat ikon kalender */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex justify-center items-center p-6">
+  <main class="w-full max-w-3xl bg-slate-800 rounded-2xl shadow-xl p-8">
+
+    <!-- HEADER -->
+    <header class="text-center mb-6">
+      <h1 class="text-2xl font-bold">To-Do-List</h1>
+      <p class="text-slate-400 text-sm mt-1">
+        Kelola tugas harianmu dengan mudah: tambahkan, urutkan, dan hapus edit tugas sesuai kebutuhan.
+      </p>
+    </header>
+
+    <!-- FORM -->
+    <section>
+      <form id="todo-form" class="grid gap-4 mb-6" autocomplete="off">
+        <div class="flex flex-col gap-1">
+          <label for="todo-input" class="text-slate-400 text-sm">To-Do</label>
+          <input 
+            id="todo-input" 
+            name="todo" 
+            type="text"
+            class="p-3 rounded-lg border border-slate-700 bg-slate-900 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            placeholder="Contoh: Belajar JavaScript" 
+            required
+          >
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="date-input" class="text-slate-400 text-sm">Tanggal</label>
+          <input 
+            id="date-input" 
+            name="date" 
+            type="date"
+            class="p-3 rounded-lg border border-slate-700 bg-slate-900 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            required
+          >
+        </div>
+        <div class="flex gap-3">
+          <button type="submit" id="add-btn" class="px-5 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white font-medium transition">
+            Tambah
+          </button>
+        </div>
+        <p id="form-error" class="text-red-500 text-sm h-4" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- FILTER -->
+    <section class="flex gap-3 mb-6 flex-col sm:flex-row">
+      <input 
+        id="filter-text" 
+        type="text" 
+        placeholder="Filter berdasarkan teks..."
+        class="flex-1 p-2 rounded-lg border border-slate-700 bg-slate-900 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      >
+      <select 
+        id="filter-date"
+        class="flex-1 p-2 rounded-lg border border-slate-700 bg-slate-900 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      >
+        <option value="all">Semua tanggal</option>
+        <option value="today">Hari ini</option>
+        <option value="upcoming">Akan datang</option>
+        <option value="past">Lewat</option>
+      </select>
+    </section>
+
+    <!-- LIST -->
+    <section>
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-lg font-semibold">Daftar Tugas</h2>
+        <button type="button" id="clear-btn" class="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white font-medium transition">
+          Bersihkan Semua
+        </button>
+      </div>
+      <ul id="todo-list" class="grid gap-3" aria-live="polite"></ul>
+      <p id="empty-msg" class="text-slate-400 text-center mt-4">
+        Belum ada tugas. Tambahkan tugas baru di atas.
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-6 text-center text-slate-500 text-sm">
+      <small>
+        Aplikasi ini dibuat sebagai bagian dari proyek mini untuk latihan pengelolaan tugas harian.
+      </small>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="fixed top-5 right-5 space-y-3 z-50"></div>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
